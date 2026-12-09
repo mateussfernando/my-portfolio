@@ -4,7 +4,7 @@ data: 2026-12-09
 tema: Projetos
 resumo: Um app que vigia as comunidades de promoção e confere o preço na loja. Ele funciona, mas ainda não está no ar.
 capa: garimpo.png
-alt: Bateia cheia de pepitas de ouro e etiquetas de preço, com uma linha de preço caindo até ela e um PC velho bege ligado ao lado
+alt: Print da Vitrine do Garimpo em pixel art, com cards de um headset, um SSD e um teclado
 destaque: Fiz um app que vigia as comunidades de promoção, confere o preço na loja e me mostra só o que vale a pena. Ele funciona, mas ainda mora no meu PC.
 ---
 
