@@ -16,7 +16,6 @@ const K=[
  [5.2,[-.34,1.35,1.56],[-.02,3.2,1.03],60],
  [6.2,[-.10,1.90,1.40],[.10,3.2,.98],55],
  [6.8,[.02,2.02,1.14],[.15,3.0,1.00],52],
- [7.1,[.02,2.02,1.17],[.15,3.0,1.02],51],
  [8.0,[.02,2.06,1.15],[.12,3.0,1.04],49],
  [FIM,[0,2.14,1.13],[.03,3.1,1.085],45]];
 const cr=(a,b,c,d,t)=>.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);
@@ -134,11 +133,11 @@ export default function Quarto() {
  const passa=(m,to)=>{qd.material=m;R.setRenderTarget(to);R.render(ps,pc)};
  size();addEventListener('resize',size);
  const V=new THREE.Vector3();
- function render(t){uT.value=t;const q=cam(Math.min(t,FIM)),tall=C.aspect<1;
+ function render(t){uT.value=t;const q=cam(t<7.6?t:7.6+(FIM-7.6)*(1-Math.pow(1-Math.min(1,(t-7.6)/(2*(FIM-7.6))),2))),tall=C.aspect<1;
   if(tall){const c=1-ss(5.4,6.6,t);q.p[0]*=c;q.l[0]=q.l[0]*c+.52*ss(4.8,5.6,t)*(1-ss(5.9,6.8,t))}
   let fov=q.f*(tall?1.28:1);
   // entra na tela ate ela cobrir a janela inteira, igual ao topo do blog
-  if(t>PUSH){let e=Math.min(1,(t-PUSH)/(DUR-PUSH));e=e*e*e*(e*(e*6-15)+10);const h=Math.min(.3375,.6/C.aspect),y=3.0985-h/2/Math.tan(19*Math.PI/180)*.99,m=(a,b)=>a+(b-a)*e;const d0=3.0985-q.p[1];q.p=[m(q.p[0],0),3.0985-d0*Math.pow((3.0985-y)/d0,e),m(q.p[2],1.1)];q.l=[m(q.l[0],0),3.3,m(q.l[2],1.1)];fov=m(fov,38)}
+  if(t>PUSH){let e=Math.min(1,(t-PUSH)/(DUR-PUSH));e=e*e*e*(e*(e*6-15)+10);const h=Math.min(.3375,.6/C.aspect),y=3.0985-h/2/Math.tan(19*Math.PI/180)*.99,m=(a,b)=>a+(b-a)*e;const d0=3.0985-q.p[1];q.p=[m(q.p[0],0),3.0985-d0*Math.pow((3.0985-y)/d0,e),m(q.p[2],1.1)];q.l=[m(q.l[0],0),m(q.l[1],3.3),m(q.l[2],1.1)];fov=m(fov,38)}
   const walk=ss(1.6,2.4,t)*(1-ss(6.1,6.7,t)),bob=Math.sin(t*8.4)*.011*walk,sway=Math.sin(t*4.2)*.008*walk,br=Math.sin(t*1.7)*.004*(1-ss(8.3,10,t));
   C.position.copy(P(q.p[0]+sway,q.p[1],q.p[2]+bob+br));V.copy(P(q.l[0]+sway*.5,q.l[1],q.l[2]+bob*.5));C.up.set(Math.sin(t*4.2)*.006*walk,1,0);C.lookAt(V);
   C.fov=Math.min(84,fov);C.updateProjectionMatrix();uG.value=1-ss(7.15,7.4,t);uN.value=t<5.4?0:t<5.5?.5:t<5.58?.1:ss(5.4,5.9,t);nbk.value=uN.value*.9;pm.uniforms.k.value=ss(9.3,10.7,t);
