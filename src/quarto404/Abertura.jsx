@@ -34,7 +34,11 @@ export default function Abertura({ some, aoFim }) {
         document.fonts.load('10px "IBM Plex Mono"'),
       ])
       if (!vivo) return
-      const feita = await createIntro(canvas, tela)
+      const feita = await createIntro(canvas, tela, (p) => {
+        const n = Math.round(p * 12)
+        aviso.current?.querySelectorAll('i').forEach((b, i) => b.classList.toggle('on', i < n))
+        aviso.current?.setAttribute('aria-valuenow', Math.round(p * 100))
+      })
       if (!vivo) return feita.destroy()
       cena = feita
       if (aviso.current) aviso.current.hidden = true
@@ -85,7 +89,11 @@ export default function Abertura({ some, aoFim }) {
   return (
     <div id="intro" className={some ? 'out' : ''} ref={caixa}>
       <noscript><style>{'#intro{display:none}.casca.arr #nav{margin:0}.casca.arr .in{opacity:1}.casca.arr .hero{height:var(--hh)}body:has(.lock){overflow:auto;height:auto}'}</style></noscript>
-      <p id="load" ref={aviso}>Abrindo o quarto 404...</p>
+      <div id="load" ref={aviso} role="progressbar" aria-label="Carregando o quarto" aria-valuemin={0} aria-valuemax={100}>
+        <span className="barra">
+          {Array.from({ length: 12 }, (_, i) => <i key={i} />)}
+        </span>
+      </div>
       <button id="skip" type="button" onClick={() => aoFim(true)}>Pular entrada</button>
     </div>
   )

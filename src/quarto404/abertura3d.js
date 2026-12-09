@@ -22,10 +22,11 @@ const cr=(a,b,c,d,t)=>.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*
 function cam(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const k=j=>K[Math.max(0,Math.min(K.length-1,j))];let u=Math.min(1,Math.max(0,(t-K[i][0])/(K[i+1][0]-K[i][0])));
  const g=(s,n)=>cr(k(i-1)[s][n],k(i)[s][n],k(i+1)[s][n],k(i+2)[s][n],u);
  return{p:[0,1,2].map(n=>g(1,n)),l:[0,1,2].map(n=>g(2,n)),f:cr(k(i-1)[3],k(i)[3],k(i+1)[3],k(i+2)[3],u)}}
-export async function createIntro(canvas,hero){
+export async function createIntro(canvas,hero,prog){
  const R=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});R.outputColorSpace=THREE.LinearSRGBColorSpace;R.autoClear=false;
  const names=Object.keys(D.tex),TX={};
- const [lm1,lm2,lm3,lm4]=await Promise.all([tex(D.lm1),...D.lm2.map(q=>tex(q)),...names.map(async n=>TX[n]=await tex(D.tex[n],n!=='city'))]);
+ let ok=0;const tot=6+names.length,dn=v=>{prog?.(Math.min(1,++ok/tot));return v};prog?.(0);
+ const [lm1,lm2,lm3,lm4]=await Promise.all([tex(D.lm1),...D.lm2.map(q=>tex(q)),...names.map(async n=>TX[n]=await tex(D.tex[n],n!=='city'))].map(q=>q.then(dn)));
  for(const l of[lm1,lm2,lm3,lm4]){l.magFilter=l.minFilter=THREE.LinearFilter;l.generateMipmaps=false;if(l!==lm1)l.format=THREE.RedFormat}
  const U={lm1:{value:lm1},lm2:{value:lm2},lm3:{value:lm3},lm4:{value:lm4},uWin:{value:1},uMon:{value:new THREE.Color(0,0,0)},uHall:{value:new THREE.Color(0,0,0)},uAmb:{value:new THREE.Color(.034,.028,.058)}};
  const scene=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.02,30);
@@ -35,7 +36,7 @@ export async function createIntro(canvas,hero){
  void main(){vec3 t=px(map,vUv);vec3 c=t*t;vec3 a=texture2D(lm1,vL).rgb;a*=a*${D.S.win.toFixed(2)};vec3 b=vec3(texture2D(lm2,vL).r,texture2D(lm3,vL).r,texture2D(lm4,vL).r);
  vec3 L=a*uWin+b.r*b.r*${D.S.mon.toFixed(2)}*uMon+b.g*b.g*${D.S.hall.toFixed(2)}*uHall+b.b*b.b*uAmb;
  float mx=max(t.r,max(t.g,t.b)),mn=min(t.r,min(t.g,t.b));vec3 e=uEm*step(.8,mx)*step(.45,mx-mn)*c;gl_FragColor=vec4(c*L+e,1.);}`});
- const f=new Int16Array(await(await fetch(D.bin)).arrayBuffer()),n=D.meta.n,fl=(a,b,k)=>Float32Array.from(f.subarray(a,b),v=>v/k);
+ const f=new Int16Array(await(await fetch(D.bin)).arrayBuffer().then(dn)),n=D.meta.n,fl=(a,b,k)=>Float32Array.from(f.subarray(a,b),v=>v/k);
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(fl(0,n*3,4000),3));g.setAttribute('uv',new THREE.BufferAttribute(fl(n*3,n*5,2000),2));g.setAttribute('uv2',new THREE.BufferAttribute(fl(n*5,n*7,32000),2));
  const ix=[];let b0=0;D.meta.groups.forEach((q,k)=>{const s0=ix.length;for(const[ni,nj,c]of q.runs)for(let z=0;z<c;z++){for(let j=0;j<nj;j++)for(let i=0;i<ni;i++){const a=b0+j*(ni+1)+i,d=a+ni+1;ix.push(a,a+1,d+1,a,d+1,d)}b0+=(ni+1)*(nj+1)}g.addGroup(s0,ix.length-s0,k)});g.setIndex(ix);
  const room=new THREE.Mesh(g,D.meta.groups.map(q=>mk(q.mat)));room.frustumCulled=false;scene.add(room);

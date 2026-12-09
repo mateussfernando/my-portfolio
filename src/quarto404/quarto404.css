@@ -25,10 +25,14 @@ img{display:block;max-width:100%}
 #intro{position:fixed;inset:0;z-index:99;background:#000;transition:opacity 1s ease-in-out}
 #intro.out{opacity:0;pointer-events:none}
 #intro canvas{width:100%;height:100%;display:block}
-#load{position:absolute;inset:0;margin:0;display:grid;place-items:center;font:24px VT323,var(--mo);color:var(--am)}
+#load{position:absolute;inset:0;margin:0;display:grid;place-items:center}
+.barra{display:flex;gap:4px;padding:4px;border:2px solid var(--am)}
+.barra i{width:14px;height:14px;background:var(--am);opacity:.14;transition:opacity .15s}
+.barra i.on{opacity:1}
 #skip{position:absolute;right:20px;bottom:20px;min-height:44px;padding:0 18px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:16px}
 #skip:hover{background:#fff;color:#000}
-#nav{flex:none;position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);transition:margin-top var(--ez)}
+h2[id],h3[id]{scroll-margin-top:84px}
+#nav{flex:none;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);transition:margin-top var(--ez)}
 .arr #nav{margin-top:-65px}
 .arr #nav *{border-color:transparent!important}
 #nav .w{display:flex;height:64px;gap:36px}
@@ -81,7 +85,7 @@ h1.t{margin:12px 0 28px;font-size:44px;line-height:1.12;max-width:20em}
 .txt{font-size:18px;line-height:1.72}
 .txt p{margin:0 0 21px}
 .txt h2{margin:38px 0 12px;font-size:26px;line-height:1.25;scroll-margin-top:24px}
-.toc{position:sticky;top:28px;align-self:start;border-left:1px solid var(--line);padding-left:18px}
+.toc{position:sticky;top:92px;align-self:start;border-left:1px solid var(--line);padding-left:18px}
 .toc p{margin:0 0 6px;font:14px var(--mo);color:var(--mut)}
 .toc a{text-decoration:none;display:block;min-height:40px;padding:6px 0;background:none;border:0;text-align:left;font-size:16px;line-height:1.35;color:var(--ink)}
 .toc a:hover{color:var(--cy)}
