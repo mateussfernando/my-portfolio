@@ -4,10 +4,19 @@ import { motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const LABEL = { pt: "PROJETOS_SELECIONADOS", en: "SELECTED_PROJECTS" };
 const TITLE = { pt: "Portifólio", en: "Portfolio" };
 
 const PROJECTS = [
+  {
+    title: "Quarto 404",
+    description: {
+      pt: "Meu blog sobre projetos, estudos e IA, feito em Next.js. A entrada é uma animação 3D em pixel art que atravessa o meu quarto, modelado no Blender, até o monitor virar a página.",
+      en: "My blog about projects, studies and AI, built with Next.js (posts in Portuguese). It opens with a 3D pixel art animation through my room, modeled in Blender, until the monitor becomes the page."
+    },
+    image: "/quarto404/capas/blog.png",
+    tags: ["Next.js", "Three.js", "Blender"],
+    link: "/quarto404"
+  },
   {
     title: "Zênon AI",
     description: {
@@ -83,7 +92,6 @@ export default function ProjectsSection() {
     <section id="projects" className="relative max-w-7xl mx-auto px-6 py-32 space-y-20">
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div className="space-y-4">
-          <span className="font-space text-[10px] tracking-[0.5em] text-red-500 uppercase">{LABEL[lang]}</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white uppercase">{TITLE[lang]}</h2>
         </div>
 
