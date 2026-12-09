@@ -20,10 +20,6 @@ export default function Abertura({ some, aoFim }) {
   const aviso = useRef(null)
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      aoFim(true)
-      return
-    }
     let vivo = true
     let cena = null
     const canvas = document.createElement('canvas')

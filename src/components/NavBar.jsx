@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from "motion/react";
+import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Menu, X } from "lucide-react";
@@ -56,6 +57,14 @@ export default function NavBar() {
           ))}
         </div>
 
+        {/* Botão do blog - direita (desktop) */}
+        <Link
+          href="/quarto404"
+          className="hidden md:block absolute right-6 border border-white/40 px-4 py-2 font-space text-xs tracking-[0.1em] text-white uppercase hover:bg-white hover:text-black transition-colors"
+        >
+          Blog
+        </Link>
+
         {/* Menu hambúrguer - mobile */}
         <div className="md:hidden flex items-center gap-4 w-full justify-between">
           <motion.div
@@ -78,12 +87,21 @@ export default function NavBar() {
             </button>
           </motion.div>
 
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-white hover:text-white/70 transition-colors"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="flex items-center gap-5">
+            <Link
+              href="/quarto404"
+              className="border border-white/40 px-4 py-2 font-space text-xs tracking-[0.1em] text-white uppercase hover:bg-white hover:text-black transition-colors"
+            >
+              Blog
+            </Link>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Menu"
+              className="text-white hover:text-white/70 transition-colors"
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 

@@ -9,6 +9,16 @@ const TITLE = { pt: "Portifólio", en: "Portfolio" };
 
 const PROJECTS = [
   {
+    title: "Quarto 404",
+    description: {
+      pt: "Meu blog sobre projetos, estudos e IA, feito em Next.js. A entrada é uma animação 3D em pixel art que atravessa o meu quarto, modelado no Blender, até o monitor virar a página.",
+      en: "My blog about projects, studies and AI, built with Next.js (posts in Portuguese). It opens with a 3D pixel art animation through my room, modeled in Blender, until the monitor becomes the page."
+    },
+    image: "/quarto404/capas/blog.png",
+    tags: ["Next.js", "Three.js", "Blender"],
+    link: "/quarto404"
+  },
+  {
     title: "Zênon AI",
     description: {
       pt: "Chatbot próprio especializado em tecnologia e programação, utilizando React.js, Next.js (PWA), Node.js e a API do OpenRouter com o modelo Claude 3 Haiku. Projeto full stack com foco em integração de LLMs e comunicação eficiente com APIs RESTful.",
