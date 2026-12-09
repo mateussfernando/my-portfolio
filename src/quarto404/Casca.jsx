@@ -1,12 +1,47 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import Abertura from './Abertura'
 
 // a abertura passa uma vez por visita, e só para quem chega pela página inicial
 let jaPassou = false
+
+// tema claro ou escuro; a escolha fica guardada no navegador
+const ouvintes = new Set()
+function assina(f) {
+  ouvintes.add(f)
+  return () => ouvintes.delete(f)
+}
+const temaAtual = () => (document.documentElement.dataset.tema === 'claro' ? 'claro' : 'escuro')
+function trocaTema() {
+  const novo = temaAtual() === 'claro' ? 'escuro' : 'claro'
+  document.documentElement.dataset.tema = novo
+  try {
+    localStorage.setItem('q404-tema', novo)
+  } catch {}
+  ouvintes.forEach((f) => f())
+}
+
+function Sol() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+      <rect x="5" y="5" width="6" height="6" /><rect x="7" y="0" width="2" height="3" /><rect x="7" y="13" width="2" height="3" />
+      <rect x="0" y="7" width="3" height="2" /><rect x="13" y="7" width="3" height="2" /><rect x="2" y="2" width="2" height="2" />
+      <rect x="12" y="2" width="2" height="2" /><rect x="2" y="12" width="2" height="2" /><rect x="12" y="12" width="2" height="2" />
+    </svg>
+  )
+}
+
+function Lua() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+      <rect x="6" y="1" width="5" height="2" /><rect x="4" y="3" width="5" height="2" /><rect x="3" y="5" width="4" height="6" />
+      <rect x="4" y="11" width="5" height="2" /><rect x="6" y="13" width="5" height="2" />
+    </svg>
+  )
+}
 
 export default function Casca({ children, rodape }) {
   const inicio = usePathname().replace(/\/$/, '') === '/quarto404'
@@ -17,6 +52,7 @@ function Pagina({ inicio, rodape, children }) {
   const router = useRouter()
   // abrindo: animação na tela | chegando: animação some, letreiro ainda inteiro | saindo: letreiro encolhe | pronto
   const [fase, setFase] = useState(() => (inicio && !jaPassou ? 'abrindo' : 'pronto'))
+  const tema = useSyncExternalStore(assina, temaAtual, () => 'escuro')
 
   useEffect(() => {
     jaPassou = true
@@ -51,6 +87,10 @@ function Pagina({ inicio, rodape, children }) {
             <Link href="/quarto404" aria-current={inicio ? 'page' : 'true'}>Blog</Link>
             <Link href="/">Portfólio</Link>
           </nav>
+          <button id="tema" type="button" onClick={trocaTema} aria-label={tema === 'claro' ? 'Usar tema escuro' : 'Usar tema claro'}>
+            {tema === 'claro' ? <Lua /> : <Sol />}
+            <span>{tema === 'claro' ? 'Escuro' : 'Claro'}</span>
+          </button>
         </div>
       </header>
       <main>{children}</main>

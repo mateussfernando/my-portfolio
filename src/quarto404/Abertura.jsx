@@ -8,7 +8,9 @@ async function letreiro() {
   c.width = 712
   c.height = 400
   const x = c.getContext('2d')
-  for (const img of document.querySelectorAll('.art img')) {
+  // usa a arte do tema que está na tela: de noite ou de dia
+  const qual = document.documentElement.dataset.tema === 'claro' ? '.dia' : '.noite'
+  for (const img of document.querySelectorAll(`.art ${qual} img`)) {
     await img.decode().catch(() => {})
     x.drawImage(img, 0, 0, 712, 400)
   }
