@@ -41,7 +41,6 @@ export default function Inicio() {
       <div className="w in">
         <Frases />
         <Lista posts={posts} />
-        <p className="note">Posts e datas de exemplo, só para ver o visual.</p>
       </div>
     </>
   )
