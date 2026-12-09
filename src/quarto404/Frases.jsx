@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 const FRASES = [
   'Entra, só não repara nos cabos.',
@@ -10,25 +10,12 @@ const FRASES = [
   'O que eu aprendo quebrando as coisas.',
 ]
 
+// sorteada uma vez a cada visita
+let sorteio = null
+const escolhe = () => (sorteio ??= Math.floor(Math.random() * FRASES.length))
+const nada = () => () => {}
+
 export default function Frases() {
-  const [i, setI] = useState(0)
-  const [some, setSome] = useState(false)
-
-  useEffect(() => {
-    let troca
-    const ciclo = setInterval(() => {
-      if (document.hidden) return
-      setSome(true)
-      troca = setTimeout(() => {
-        setI((n) => (n + 1) % FRASES.length)
-        setSome(false)
-      }, 500)
-    }, 6000)
-    return () => {
-      clearInterval(ciclo)
-      clearTimeout(troca)
-    }
-  }, [])
-
-  return <p className={some ? 'lede sai' : 'lede'}>{FRASES[i]}</p>
+  const i = useSyncExternalStore(nada, escolhe, () => null)
+  return <p className={i === null ? 'lede sai' : 'lede'}>{i === null ? FRASES[0] : FRASES[i]}</p>
 }
