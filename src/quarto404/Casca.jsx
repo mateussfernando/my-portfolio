@@ -9,7 +9,7 @@ import Abertura from './Abertura'
 let jaPassou = false
 
 export default function Casca({ children, rodape }) {
-  const inicio = usePathname() === '/quarto404'
+  const inicio = usePathname().replace(/\/$/, '') === '/quarto404'
   return <Pagina key={inicio ? 'inicio' : 'post'} inicio={inicio} rodape={rodape}>{children}</Pagina>
 }
 
