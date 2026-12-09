@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "pdf": "node scripts/generate-pdf.js",
-    "screenshot": "npm run dev & sleep 5 && node scripts/screenshot.js"
+    "screenshot": "npm run dev & sleep 5 && node scripts/screenshot.js",
+    "deploy": "next build && wrangler deploy"
   },
   "dependencies": {
     "lucide-react": "^1.21.0",
