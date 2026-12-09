@@ -62,11 +62,9 @@ export async function createIntro(canvas,hero){
  const[x,st]=tela(1424,800),uG={value:1},uN={value:0};
  const vsh=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
  const screen=new THREE.Mesh(new THREE.PlaneGeometry(.6,.3375),new THREE.ShaderMaterial({uniforms:{map:{value:st},uG},vertexShader:vsh,fragmentShader:`uniform sampler2D map;uniform float uG;varying vec2 vUv;${LUZ}${PX}void main(){gl_FragColor=vec4(luz(px(map,vUv))+mix(vec3(.0022,.0010,.0022),vec3(.0012,.0010,.0022),vUv.y)*uG,1.);}`}));screen.position.copy(P(0,3.0985,1.1));scene.add(screen);
- const FALA=[['mateus@quarto404:~$ ','#6fe8ff'],['abrir blog\n','#ffffff'],['procurando página ...\n','#b9add4'],['erro 404: ','#ff6ab8'],['não encontrada\n\n','#b9add4'],['então eu escrevo.','#ffffff']];let stage;
- function drawScreen(t){const o=t-7.15,s=o<0?'off':o<.2?'a'+Math.floor(o/.04):o<1.65?'b'+Math.min(99,Math.floor((o-.2)/.035)):o<2.65?'c'+Math.floor((o-1.65)*60):'h';if(s===stage)return;stage=s;st.needsUpdate=true;
-  x.imageSmoothingEnabled=false;x.fillStyle='#000';x.fillRect(0,0,1424,800);if(s==='off')return;if(s==='h'){x.drawImage(hero,0,0,1424,800);return}
-  const g=s[0]==='a'?(+s.slice(1)+1)/5:1;x.fillStyle=`rgb(${22*g|0},${15*g|0},${44*g|0})`;x.fillRect(0,0,1424,800);if(s[0]==='a')return;
-  const em=C.aspect<1,q=em?80:96;x.font=q+'px VT323, monospace';x.textBaseline='top';let n=s[0]==='c'?999:(+s.slice(1)+1)*3.2|0,mx=em?210:88,px=mx,py=128;for(const[f,c]of FALA){x.fillStyle=c;for(const h of f){if(n--<=0)break;if(h==='\n'){px=mx;py+=q*1.1|0}else{x.fillText(h,px,py);px+=x.measureText(h).width}}}x.fillStyle='#cfc6ea';x.fillRect(px+6,py+q*.14|0,q*.36|0,q*.72|0);if(s[0]==='c'){x.globalAlpha=ss(0,60,+s.slice(1));x.drawImage(hero,0,0,1424,800);x.globalAlpha=1}}
+ let stage;
+ function drawScreen(t){const o=t-7.15,s=o<0?'off':o<1.2?'f'+Math.floor(o*40):'h';if(s===stage)return;stage=s;st.needsUpdate=true;
+  x.imageSmoothingEnabled=false;x.fillStyle='#000';x.fillRect(0,0,1424,800);if(s==='off')return;const k=s==='h'?1:+s.slice(1)/48;x.globalAlpha=k*k*(3-2*k);x.drawImage(hero,0,0,1424,800);x.globalAlpha=1}
  // notebook: editor de codigo
  const[v,vt]=tela(512,306),ng=new THREE.BufferGeometry(),C4=D.meta.nb;ng.setAttribute('position',new THREE.Float32BufferAttribute([0,1,2,0,2,3].flatMap(i=>C4[i]),3));ng.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,0,1,1,0,1],2));
  scene.add(new THREE.Mesh(ng,new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{map:{value:vt},uN},vertexShader:vsh,fragmentShader:`uniform sampler2D map;uniform float uN;varying vec2 vUv;${LUZ}void main(){gl_FragColor=vec4(luz(texture2D(map,vUv).rgb)*uN+vec3(.004,.003,.007)*(1.-uN),1.);}`})));
@@ -151,7 +149,7 @@ export default function Quarto() {
   // neon da rua
   U.uWin.value=.9+.1*Math.sin(t*2.1);
   // monitor
-  const o=t-7.15,m=U.uMon.value;if(o<0)m.setRGB(0,0,0);else if(o<1.65){const a=Math.min(1,o/.25);m.setRGB(.42*a,.36*a,.72*a)}else{const a=ss(1.65,2.65,o);m.setRGB(.42+.4*a,.36+.26*a,.72+.9*a)}
+  const o=t-7.15,m=U.uMon.value;{const a=o<0?0:ss(0,1.2,o);m.setRGB(.82*a,.62*a,1.62*a)}
   drawScreen(t);drawCode(t);
   pm.uniforms.f.value=ss(0,.35,t);
   R.setRenderTarget(rt);R.setClearColor(0x000000);R.clear();R.render(scene,C);passa(mB,b1);for(const r of[1,2.2]){mG.uniforms.t.value=b1.texture;mG.uniforms.d.value.set(r/b1.width,0);passa(mG,b2);mG.uniforms.t.value=b2.texture;mG.uniforms.d.value.set(0,r/b1.height);passa(mG,b1)}passa(pm,null)}
