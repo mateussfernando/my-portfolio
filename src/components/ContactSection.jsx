@@ -35,9 +35,6 @@ export default function ContactSection() {
     >
       <div className=" mx-auto px-6 space-y-16">
         <header className="text-center space-y-6">
-          <span className="font-space text-[10px] tracking-[0.5em] text-red-500 uppercase">
-            CONTACT_CHANNEL
-          </span>
           <h3 className="text-4xl md:text-6xl font-bold uppercase tracking-tight leading-[0.9]">
             {T.title[lang]}
           </h3>

@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const LABEL = { pt: "PROJETOS_SELECIONADOS", en: "SELECTED_PROJECTS" };
 const TITLE = { pt: "Portifólio", en: "Portfolio" };
 
 const PROJECTS = [
@@ -93,7 +92,6 @@ export default function ProjectsSection() {
     <section id="projects" className="relative max-w-7xl mx-auto px-6 py-32 space-y-20">
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div className="space-y-4">
-          <span className="font-space text-[10px] tracking-[0.5em] text-red-500 uppercase">{LABEL[lang]}</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white uppercase">{TITLE[lang]}</h2>
         </div>
 

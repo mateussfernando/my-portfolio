@@ -1,18 +1,16 @@
 'use client'
 
 import { motion } from "motion/react";
-import { Code2, Boxes, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const TITLE = { pt: "Experiência", en: "Experience" };
+export const TITLE = { pt: "Experiência", en: "Experience" };
 
-const EXPERIENCES = [
+export const EXPERIENCES = [
   {
     role: { pt: 'Desenvolvedor Web', en: 'Web Developer' },
     company: 'Jogga Digital Performance',
     period: '2025 — Presente',
     tag: { pt: 'Full Stack', en: 'Full Stack' },
-    icon: Code2,
     current: true,
     bullets: {
       pt: [
@@ -39,7 +37,6 @@ const EXPERIENCES = [
     company: 'Porto Digital',
     period: '2024 — 2026',
     tag: { pt: 'SAP MM · Deloitte', en: 'SAP MM · Deloitte' },
-    icon: Boxes,
     current: false,
     bullets: {
       pt: [
@@ -62,7 +59,6 @@ const EXPERIENCES = [
     company: 'CESAR School',
     period: '2024',
     tag: { pt: 'Projeto Prático', en: 'Practical Project' },
-    icon: ShieldCheck,
     current: false,
     bullets: {
       pt: [
@@ -79,65 +75,84 @@ const EXPERIENCES = [
   },
 ]
 
+const ACCENT = ["#ef4444", "#8b5cf6", "#3b82f6"];
+
+// quadro kanban: o trabalho atual em "Fazendo", os anteriores em "Feito"
 export default function ExperienceSection() {
   const { lang } = useLanguage();
+  const pt = lang === "pt";
+  const items = EXPERIENCES.map((e, i) => [e, i]);
+  const cols = [
+    { id: "todo", name: pt ? "A fazer" : "To do", color: "rgba(255,255,255,0.3)", order: "order-3 md:order-1", items: [] },
+    { id: "doing", name: pt ? "Fazendo" : "Doing", color: "#ef4444", order: "order-1 md:order-2", items: items.filter(([e]) => e.current) },
+    { id: "done", name: pt ? "Feito" : "Done", color: "#22c55e", order: "order-2 md:order-3", items: items.filter(([e]) => !e.current) },
+  ];
 
   return (
-    <section id="experience" className="relative max-w-7xl mx-auto px-6 py-32 space-y-20">
+    <section id="experience" className="relative max-w-7xl mx-auto px-6 py-32 space-y-12">
       <header className="space-y-4">
-        <span className="font-space text-[10px] tracking-[0.5em] text-red-500 uppercase">CAREER_LOG</span>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white uppercase">{TITLE[lang]}</h2>
       </header>
 
-      <div className="relative">
-        {/* Linha vertical contínua com gradiente */}
-        <div className="absolute left-2 md:left-[148px] top-2 bottom-2 w-0.5 bg-gradient-to-b from-red-500/60 via-white/15 to-transparent" />
+      <div className="grid md:grid-cols-3 gap-4 items-start">
+        {cols.map((col, ci) => (
+          <motion.div
+            key={col.id}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: ci * 0.1, duration: 0.5 }}
+            viewport={{ once: true }}
+            className={`${col.order} border border-white/10 bg-white/[0.02] backdrop-blur-[10px] p-3 space-y-3`}
+          >
+            <div className="flex items-center justify-between px-1 pb-3 border-b-2" style={{ borderColor: col.color }}>
+              <span className="font-space text-[11px] tracking-[0.3em] uppercase text-white/85">{col.name}</span>
+              <span className="font-space text-[10px] text-white/45 border border-white/15 px-1.5 py-0.5">{col.id === "todo" ? "?" : col.items.length}</span>
+            </div>
 
-        <div className="space-y-10">
-          {EXPERIENCES.map(({ role, company, period, tag, icon: Icon, current, bullets }, i) => (
-            <motion.div
-              key={company}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-              viewport={{ once: true }}
-              className="relative pl-10 md:pl-[180px]"
-            >
-              {/* Ponto na linha */}
-              <span
-                className={`absolute left-2 md:left-[148px] top-6 -translate-x-1/2 w-3.5 h-3.5 rounded-full ring-4 ring-black ${
-                  current ? "bg-red-500 animate-pulse" : "bg-white/40"
-                }`}
-              />
-
-              {/* Período (desktop, à esquerda da linha) */}
-              <div className="absolute left-0 top-5 hidden md:block w-[120px] text-right">
-                <span className="font-space text-xs text-red-500 tracking-widest">{period}</span>
-                <p className="font-space text-[9px] text-white/30 mt-1 uppercase tracking-wider">{tag[lang]}</p>
+            {col.id === "todo" && (
+              <div className="border border-dashed border-white/20 p-5 space-y-3">
+                <p className="text-lg font-bold uppercase tracking-tight text-white">{pt ? "Novo projeto?" : "New project?"}</p>
+                <p className="text-sm text-white/45 font-light leading-relaxed">
+                  {pt ? "Tem uma ideia ou uma vaga? Esse card pode ser seu." : "Got an idea or an opening? This card could be yours."}
+                </p>
+                <button
+                  onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                  className="font-space text-[10px] tracking-widest uppercase px-4 py-2.5 border border-white/25 text-white/80 hover:bg-white hover:text-black transition-colors cursor-pointer"
+                >
+                  {pt ? "Falar comigo →" : "Get in touch →"}
+                </button>
               </div>
+            )}
 
-              {/* Card */}
-              <div className="glass-card p-8 rounded-xl space-y-4">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="space-y-1">
-                    <span className="font-space text-[10px] text-red-500 tracking-widest md:hidden block">{period}</span>
-                    <h3 className="text-xl font-bold text-white uppercase tracking-tight">{role[lang]}</h3>
-                    <p className="text-red-500 font-space text-xs tracking-widest uppercase">{company}</p>
-                  </div>
-                  <Icon className="text-red-500 shrink-0" size={26} />
+            {col.items.map(([e, i]) => (
+              <article key={e.company} className="border border-white/10 bg-black/60 p-4 space-y-3 transition-colors hover:border-white/25">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-space text-[10px] tracking-widest uppercase text-white/35">MF-{String(EXPERIENCES.length - i).padStart(2, "0")}</span>
+                  <span className="font-space text-[9px] tracking-widest uppercase px-2 py-1 border" style={{ borderColor: ACCENT[i], color: ACCENT[i] }}>
+                    {e.tag[lang]}
+                  </span>
                 </div>
-                <ul className="space-y-2.5">
-                  {bullets[lang].map((b, j) => (
-                    <li key={j} className="flex gap-3 text-sm text-white/50 leading-relaxed font-light">
-                      <span className="mt-2 w-1 h-1 rounded-full bg-red-500 shrink-0" />
+                <h3 className="text-lg font-bold uppercase tracking-tight text-white leading-snug">{e.role[lang]}</h3>
+                <p className="font-space text-[11px] tracking-wider uppercase text-white/50">{e.company}</p>
+                <ul className="space-y-1.5">
+                  {e.bullets[lang].map((b, j) => (
+                    <li key={j} className="grid grid-cols-[16px_1fr] text-[13px] leading-relaxed text-white/55">
+                      <span className={e.current ? "text-white/30" : "text-green-400"}>{e.current ? "□" : "✓"}</span>
                       <span>{b}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+                <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                  <span className="flex items-center gap-2 font-space text-[10px] text-white/45">
+                    {e.current && <span className="w-1.5 h-1.5 bg-red-500 animate-pulse" />}
+                    {e.period}
+                  </span>
+                  <span className="w-6 h-6 grid place-items-center bg-gradient-to-br from-red-500 via-purple-500 to-blue-500 font-space text-[9px] font-bold text-white">MF</span>
+                </div>
+              </article>
+            ))}
+          </motion.div>
+        ))}
       </div>
     </section>
   );

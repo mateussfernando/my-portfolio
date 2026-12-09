@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: 'Mateus Fernando - Desenvolvedor Web',
   description: 'Analista de Sistemas e Desenvolvedor Web criando soluções tecnológicas que resolvem problemas reais. Conheça meus projetos, habilidades e experiência.',
+  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon.png', type: 'image/png' }], apple: '/apple-icon.png' },
 }
 
 export default function RootLayout({ children }) {
